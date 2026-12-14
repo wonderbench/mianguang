@@ -18,15 +18,16 @@
 
 ## 当前交付
 
-- **PCB V0.3 PRECHECK04，2026-11-05：** [在线DFM上传ZIP](pcb/preflight_v03/Mianguang_V0.3_DFM_PRECHECK_04.zip)、[完整工程](pcb/release_v03_precheck04/Mianguang_V0.3.epro2)、[完整BOM](pcb/release_v03_precheck04/BOM_Mianguang_V0.3.xlsx)、[SMT BOM与坐标](pcb/preflight_v03/smt_precheck04/)、[装配说明](pcb/release_v03_precheck04/README_交付与装配.md)。[04在线报告](pcb/qa/v03/online_dfm/PRECHECK_04_review.md)已完成PCB和SMT分析：PCB 0危险/16警告、SMT 0危险/0警告，D1本体丝印警告已关闭。04仅调整D1丝印；孔位、器件位置和电路不变。原生DRC零提示，[独立验收49/49](pcb/release_v03_precheck04_acceptance.json)、[制造检查40/40](pcb/release_v03_precheck04_fabrication.json)通过。**NPTH识别、手工焊接间距、无铅表面工艺及正式贴装匹配仍待确认，未制造放行。**
+- **主板 V0.4 PRECHECK 01 · 2026-12-14**　[设计复核](pcb/qa/v04/design_review.md) · [嘉立创 EDA 工程](pcb/release_v04/Mianguang_V0.4.epro2) · [装配说明](pcb/release_v04/README_交付与装配.md) · [手动上传文件](pcb/preflight_v04/) · [Blender 配合模型](models/v0.4/Mianguang_Fit_V0.4.blend)。保留原 BOM，雷达电源从保险丝输出单独引出，底层增加接地铜，右侧支架螺钉避开焊脚。原生检查通过，独立验收 49/49、制造预检 40/40、装配几何 18/18。**待本版在线 PCB 与 SMT 分析，未制造放行。**
+- **上次在线复核版 V0.3 PRECHECK04，2026-11-05**　 [在线DFM上传ZIP](pcb/preflight_v03/Mianguang_V0.3_DFM_PRECHECK_04.zip)、[完整工程](pcb/release_v03_precheck04/Mianguang_V0.3.epro2)、[完整BOM](pcb/release_v03_precheck04/BOM_Mianguang_V0.3.xlsx)、[SMT BOM与坐标](pcb/preflight_v03/smt_precheck04/)、[装配说明](pcb/release_v03_precheck04/README_交付与装配.md)。[04在线报告](pcb/qa/v03/online_dfm/PRECHECK_04_review.md)已完成PCB和SMT分析：PCB 0危险/16警告、SMT 0危险/0警告，D1本体丝印警告已关闭。04仅调整D1丝印；孔位、器件位置和电路不变。原生DRC零提示，[独立验收49/49](pcb/release_v03_precheck04_acceptance.json)、[制造检查40/40](pcb/release_v03_precheck04_fabrication.json)通过。**NPTH识别、手工焊接间距、无铅表面工艺及正式贴装匹配仍待确认，未制造放行。**
 - **PCB V0.2 历史冻结版，2026-11-04：** [原完整交付ZIP](pcb/releases/眠光雷达_PCB_V0.2_2026-11-04.zip)保持字节不变。该版PCB DRC零错误、独立验收44/44通过；原理图保留的排针属性警告已在 V0.3 关闭。
 - **固件 V0.2.0：** [源码](firmware/src/)、[固定构建配置](firmware/platformio.ini)、[编译产物及校验](firmware/releases/v0.2.0/)。已完成目标板编译和模拟测试，未烧录实机。
 - **外壳 V0.2，2026-11-04：** [Blender模型](models/v0.2/Mianguang_Enclosure_V0.2.blend)、[11个STL](models/v0.2/stl/)、[壁挂预览](models/v0.2/renders/03_wall_45deg.png)、[爆炸预览](models/v0.2/renders/04_exploded.png)。按冻结PCB对齐四孔和23个元件，补充雷达固定、按钮、灯板、USB压条及共用转轴；桌面0–30°、壁挂0–45°。数字几何检查见[检查记录](models/v0.2/geometry_checks.json)，采购尺寸约束和实物待验项见[装配说明](models/mechanical/assembly_v02.md)。
 - **管理平台MVP：** 仓库已合并平台应用、联网适配和部署工具，见[平台入口](platform/README.md)、[软件交付状态](platform/docs/delivery.md)、[联网固件](platform/firmware/README.md)。软件及短时合成检查与现场验收分开记录；三台真机24小时、持续负载与机构实际部署仍待完成。
 
-首次接线请阅读[交付与装配说明](pcb/release_v03_precheck04/README_交付与装配.md)。USB烧录前断开外部5 V，取下JP1、JP2和JP3。夜灯使用5 V自带限流、功率不超过0.5 W的灯板。当前雷达通信需确认供电后人工执行 `radar on`；自动掉电禁能、脱机自动启动和整夜实测尚未完成。
+首次接线请阅读[V0.4 交付与装配说明](pcb/release_v04/README_交付与装配.md)。USB烧录前断开外部5 V，取下JP1、JP2和JP3。夜灯使用5 V自带限流、功率不超过0.5 W的灯板。当前雷达通信需确认供电后人工执行 `radar on`；自动掉电禁能、脱机自动启动和整夜实测尚未完成。
 
-V0.3的两域原生检查已没有保留提示；04在线复检已关闭D1本体丝印警告，SMT零危险零警告。当前PCB仍有16条警告，剩余工艺确认及首件实测尚待完成。软件回放采用合成数据；当前输出用于有效测量区间内的趋势观察，未建立医疗诊断有效性。
+V0.3的两域原生检查已没有保留提示；04在线复检已关闭D1本体丝印警告，SMT零危险零警告。该次 PCB 报告仍有 16 条警告，剩余工艺确认及首件实测尚待完成。软件回放采用合成数据；当前输出用于有效测量区间内的趋势观察，未建立医疗诊断有效性。
 
 ## 版本与校验
 

@@ -6,5 +6,13 @@
   "archive_bytes": 8949611,
   "archive_sha256": "5a94bd275576b7c4f5f36b5f752e15abf76ef220b839dacecb54d607a6109f03",
   "manifest": "v0.2/manifest.json",
-  "manifest_sha256": "434d8e0ca1e07c8a740e2c541dbd3026e95f8a6dea4221f16df9c4a3ec0a05d2"
+  "manifest_sha256": "434d8e0ca1e07c8a740e2c541dbd3026e95f8a6dea4221f16df9c4a3ec0a05d2",
+  "pcb_fit_candidate": {
+    "pcb": "V0.4",
+    "enclosure": "V0.2",
+    "blend": "v0.4/Mianguang_Fit_V0.4.blend",
+    "checks": "v0.4/geometry_checks.json",
+    "status": "DIGITAL_FIT_ONLY",
+    "blend_sha256": "c8d9105f9cc52396de835b639f23954fc114978fd5b12ced1c92763fe6442a5f"
+  }
 }

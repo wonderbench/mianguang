@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Derive SMT upload CSVs from the frozen V0.3 release, without editing it."""
+"""Derive SMT upload CSVs from a frozen V0.3 or V0.4 release, without editing it."""
 import argparse
 import csv
 import hashlib
@@ -18,9 +18,6 @@ SOURCE = PCB / 'release_v03'
 OUT = PCB / 'preflight_v03' / 'smt'
 SMT = set('C1 C2 C3 C4 C5 D1 D2 F1 Q1 R1 R2 R3 R4 R5'.split())
 MANUAL = set('J1 J2 J3 J4 J5 JP1 JP2 JP3 U1'.split())
-BOM_NAME = 'BOM_Mianguang_V0.3.csv'
-CPL_NAME = 'PickPlace_Mianguang_V0.3.csv'
-PROJECT_NAME = 'Mianguang_V0.3.epro2'
 CPL_FIELDS = ['Designator', 'Mid X', 'Mid Y', 'Layer', 'Rotation']
 BOM_MAP = {'Comment': 'Comment', 'Designator': 'Designator',
            'Footprint': 'Footprint', 'Quantity': 'Quantity',
@@ -72,7 +69,10 @@ def main():
 def prepare(source, out):
     manifest_bytes = (source / 'manifest.json').read_bytes()
     manifest = json.loads(manifest_bytes)
-    require(manifest['release'] == 'V0.3', 'Not a V0.3 release')
+    version = manifest['release']
+    require(version in ('V0.3', 'V0.4'), 'Unsupported release')
+    require(version == 'V0.3' or (source != SOURCE and out != OUT),
+            'V0.4 must use separate release and output directories')
     # Bind and verify the complete frozen release, including the matching Gerber.
     inputs = {entry['path']: (source / entry['path']).read_bytes()
               for entry in manifest['files']}
@@ -87,8 +87,8 @@ def prepare(source, out):
         require(json.loads(previous.read_text())['source_sha256'] == source_hashes,
                 'Existing SMT package has different sources; choose a new --output directory')
 
-    bom = read_csv(inputs[BOM_NAME])
-    cpl = read_csv(inputs[CPL_NAME])
+    bom = read_csv(inputs[f'BOM_Mianguang_{version}.csv'])
+    cpl = read_csv(inputs[f'PickPlace_Mianguang_{version}.csv'])
     bom_by_ref = {}
     for row in bom:
         designators = refs(row)
@@ -104,7 +104,7 @@ def prepare(source, out):
             'Invalid assembly partition')
 
     docs = []
-    with zipfile.ZipFile(io.BytesIO(inputs[PROJECT_NAME])) as archive:
+    with zipfile.ZipFile(io.BytesIO(inputs[f'Mianguang_{version}.epro2'])) as archive:
         for name in archive.namelist():
             if Path(name).suffix.lower() in ('.epru', '.epcb', '.efoo'):
                 docs.extend(native_documents(archive.read(name).decode('utf-8-sig'), name))
@@ -156,8 +156,8 @@ def prepare(source, out):
         row.update({key: cpl_by_ref[ref][key] for key in CPL_FIELDS[1:]})
         manual.append(row)
     expected = {
-        'BOM_SMT_Mianguang_V0.3.csv': (list(BOM_MAP), smt_bom),
-        'CPL_SMT_Mianguang_V0.3.csv': (CPL_FIELDS, smt_cpl),
+        f'BOM_SMT_Mianguang_{version}.csv': (list(BOM_MAP), smt_bom),
+        f'CPL_SMT_Mianguang_{version}.csv': (CPL_FIELDS, smt_cpl),
         'manual_assembly.csv': (manual_fields, manual),
     }
     blobs = {name: csv_bytes(fields, rows) for name, (fields, rows) in expected.items()}
@@ -189,9 +189,9 @@ def prepare(source, out):
         (out / name).write_bytes(data)
         require((out / name).read_bytes() == data, 'Saved CSV differs: ' + name)
     report = {
-        'status': 'PASS', 'release': 'V0.3',
+        'status': 'PASS', 'release': version,
         'source': str(source.relative_to(PCB.parent)) if source.is_relative_to(PCB.parent) else str(source),
-        'source_candidate': 'DFM_PRECHECK_02' if source == SOURCE else source.name,
+        'source_candidate': manifest.get('candidate', 'DFM_PRECHECK_02' if source == SOURCE else source.name),
         'project_uuid': manifest['project_uuid'], 'source_sha256': source_hashes,
         'output_sha256': {name: sha(data) for name, data in blobs.items()},
         'counts': {'bom_groups': len(smt_bom), 'smt_components': 14,

@@ -140,22 +140,6 @@ def inspect_source_silk(pcb, components, footprints, report, limits=None):
 
 
 def bounded_primitive(p, error):
-    # Gerbonara's arc outline divides by zero when inner radius is exactly zero.
-    # Approximate this specific swept disk with a chord-bounded centerline and
-    # bounded round buffer; never repair arbitrary invalid geometry with buffer(0).
-    if isinstance(p, gp.Arc):
-        radius = math.hypot(p.x1-p.cx, p.y1-p.cy)
-        if radius > 0 and abs(radius-p.width/2) < 1e-9:
-            a = math.atan2(p.y1-p.cy, p.x1-p.cx)
-            b = math.atan2(p.y2-p.cy, p.x2-p.cx)
-            sweep = (b-a) % (2*math.pi) if not p.clockwise else -((a-b) % (2*math.pi))
-            if abs(sweep) < 1e-12:
-                sweep = -2*math.pi if p.clockwise else 2*math.pi
-            n = max(16, math.ceil(abs(sweep)/(2*math.acos(1-min(error/4/radius, 1)))))
-            points = [(p.cx+radius*math.cos(a+sweep*i/n), p.cy+radius*math.sin(a+sweep*i/n))
-                      for i in range(n+1)]
-            quadrants = max(16, math.ceil(math.pi/(4*math.acos(1-min(error/4/radius, 1)))))
-            return g._valid(LineString(points).buffer(radius, quad_segs=quadrants))
     return g._primitive(p, error)
 
 

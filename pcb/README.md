@@ -1,6 +1,20 @@
-# PCB设计 · V0.3 PRECHECK04
+# PCB 设计 · V0.4 PRECHECK 01
 
-最新载板为66 × 56 mm双层PCB，23个元件、18个电气网络，连接C1001雷达、XIAO ESP32C3和外接夜灯。04只修正D1本体中央的丝印：将阴极竖线移到本体外左侧，保留D1位号及上下轮廓。
+2026-12-14 · **推荐用于受控样机，待人工上传新版 PCB 与 SMT 文件复检。** 上次在线报告仍对应 V0.3 04。
+
+[设计复核与下一版方案](qa/v04/design_review.md) · [嘉立创 EDA 工程](release_v04/Mianguang_V0.4.epro2) · [完整交付 ZIP](releases/Mianguang_PCB_V0.4_PRECHECK01_2026-12-14.zip) · [装配说明](release_v04/README_交付与装配.md)
+
+| 用途 | 同版文件 |
+|---|---|
+| 手动在线分析 | [Gerber ZIP](preflight_v04/Mianguang_V0.4_DFM_PRECHECK_01.zip) · [SMT BOM](preflight_v04/smt/BOM_SMT_Mianguang_V0.4.csv) · [SMT 坐标](preflight_v04/smt/CPL_SMT_Mianguang_V0.4.csv) |
+| 工程和装配 | [BOM 全量表](release_v04/BOM_Mianguang_V0.4.xlsx) · [原生坐标](release_v04/PickPlace_Mianguang_V0.4.csv) · [手工项](preflight_v04/smt/manual_assembly.csv) · [配合模型](../models/v0.4/) |
+| 验证记录 | [原生检查](release_v04/native_checks.json) · [验收 49/49](release_v04_acceptance.json) · [制造 40/40](release_v04_fabrication.json) · [几何 18/18](../models/v0.4/geometry_checks.json) · [当前索引](LATEST.json) |
+
+![雷达接口改动](qa/v04/clearance.svg)
+
+## 上一版 V0.3 PRECHECK04
+
+该版载板为66 × 56 mm双层PCB，23个元件、18个电气网络，连接C1001雷达、XIAO ESP32C3和外接夜灯。04只修正D1本体中央的丝印：将阴极竖线移到本体外左侧，保留D1位号及上下轮廓。
 
 **04在线复检已完成：PCB 0危险/16警告，SMT 0危险/0警告；尚未制造放行。** 最新[04报告复核](qa/v03/online_dfm/PRECHECK_04_review.md)确认D1本体丝印警告关闭；插件到贴片间距8条、NPTH文件上的Pth无Pad 8条仍待工艺/识别确认。
 
@@ -13,8 +27,8 @@
 | [04独立复核](qa/v03/precheck04/) | 03→04差异、D1标记位置、导出一致性、极性与保存重开证据 |
 | [在线报告归档](qa/v03/online_dfm/) | 02、03两份及04原PDF与各自复核；04的SMT已零危险零警告 |
 | [04完整交付ZIP](releases/Mianguang_PCB_V0.3_PRECHECK04_2026-11-05.zip) | 统一工程与检查证据；SHA-256见同名`.zip.sha256` |
-| [LATEST.json](LATEST.json) | 当前候选、最新04报告及上一份03报告，含哈希和未完成项 |
-| [检查程序](qa/) / [导出程序](scripts/) | 冻结保护、检查器及回归；本次未改程序 |
+| [LATEST.json](LATEST.json) | 当前候选及上版报告，含哈希和未完成项 |
+| [检查程序](qa/) / [导出程序](scripts/) | 冻结保护、检查器及回归；04 交付时未改程序 |
 
 03→04仅有D1顶丝印的设计变化，其他制造文件可能因导出时间戳改变字节；差异复核区分实际制造指令和元数据。孔位、63个物理焊盘、23个器件放置、全部引脚网络维持，既有[V0.2外壳](../models/v0.2/)仍按原孔位与接口几何适用。
 

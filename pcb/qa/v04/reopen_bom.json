@@ -1,0 +1,27 @@
+{
+  "status": "PASS",
+  "save_close_reopen": {
+    "sch": {
+      "before_save_sha256": "b8e7d764284a31ce83fd8e6e287ce4c54be7e5321943021149d110027084082c",
+      "after_reopen_sha256": "b69318e8672e85654ec57640e2cd092f2e6cf68a266e14b8a34c54b27340aa0f",
+      "export_sha256": "4096ab8689b785c6353f832195303d03844bc5e8f543ca05f11179f5eb46afab",
+      "equivalent": true
+    },
+    "pcb": {
+      "before_save_sha256": "4ae6599b45f068fdd92c7d67ae3a6d7375fb5678a74c7039309764be8d188fbf",
+      "after_reopen_sha256": "c4cd10008e5fe71b6e804f1618dcdf10f7f54cadb27025e5fb26dda31f62a46d",
+      "export_sha256": "aaeb177a131914267a3c217325455e77fe0edde684e48b34b3057445b5443f85",
+      "equivalent": true
+    }
+  },
+  "scope": "Record comparison ignores ticket, DOCHEAD client/updateTime/version. Only POURED computed path numbers are rounded to 10 decimal places. No source file is modified.",
+  "bom_xlsx_csv": {
+    "identical_nonempty_rows": true,
+    "groups": 12,
+    "components": 23,
+    "sha256": {
+      "BOM_Mianguang_V0.4.csv": "a10a7f32590fa48655b40601cbf7aae6ec24c25e8bd399c3bf69880844c56aa2",
+      "BOM_Mianguang_V0.4.xlsx": "6ced8e7b9211dd6129de8bf6be0df1ae91e64b9233bd45c34bcd1358834e0554"
+    }
+  }
+}

@@ -1,0 +1,207 @@
+{
+  "status": "PASS",
+  "before": {
+    "gerber_sha256": "915296951145847c9b6e229feffacc6bc4edb3c42af815d3ca696ad4964370c0",
+    "mixed_pairs": 986,
+    "min_gap_mm": 2.3217674151740746,
+    "closest": [
+      "U1.9",
+      "R1.1"
+    ],
+    "below_3mm": [
+      [
+        2.3217674151740746,
+        "U1.9",
+        "R1.1"
+      ],
+      [
+        2.6717599599999953,
+        "J4.2",
+        "R3.1"
+      ],
+      [
+        2.7000047599999952,
+        "J2.1",
+        "C5.1"
+      ],
+      [
+        2.7000047599999957,
+        "J2.2",
+        "C5.2"
+      ],
+      [
+        2.7293232483138237,
+        "U1.8",
+        "R1.1"
+      ],
+      [
+        2.846461627125233,
+        "J2.2",
+        "C5.1"
+      ],
+      [
+        2.963982096357369,
+        "J2.1",
+        "R5.2"
+      ],
+      [
+        2.979546301705074,
+        "J2.1",
+        "C5.2"
+      ]
+    ],
+    "m3_head_to_tht": {
+      "17": {
+        "center_xy_mm": [
+          17,
+          34
+        ],
+        "head_diameter_mm": 5.6,
+        "closest_pad": "J5.1",
+        "min_projected_gap_mm": 2.9565732285805044,
+        "overlapped": []
+      },
+      "49": {
+        "center_xy_mm": [
+          49,
+          34
+        ],
+        "head_diameter_mm": 5.6,
+        "closest_pad": "JP2.2",
+        "min_projected_gap_mm": -1.681847504144746,
+        "overlapped": [
+          "JP2.2",
+          "JP2.1",
+          "J2.1"
+        ]
+      }
+    },
+    "J2_JP2_nominal_x_gap_mm": 0.2599999999999971,
+    "separate_after_F1_pad_cut": false,
+    "bottom_largest_island_drilled_mm2": 21.083573912838663,
+    "bottom_largest_island_ground_pins": [
+      "J1.2",
+      "J4.2",
+      "J5.2"
+    ],
+    "bottom_total_drilled_copper_mm2": 130.32873011031614
+  },
+  "after": {
+    "gerber_sha256": "8c578dfd9c94953b062bb362530e66855e57461935a4fc417b5797e2270d5798",
+    "mixed_pairs": 986,
+    "min_gap_mm": 3.3000010199999963,
+    "closest": [
+      "J2.1",
+      "C5.1"
+    ],
+    "below_3mm": [],
+    "m3_head_to_tht": {
+      "17": {
+        "center_xy_mm": [
+          17,
+          34
+        ],
+        "head_diameter_mm": 5.6,
+        "closest_pad": "J5.1",
+        "min_projected_gap_mm": 2.9565732285805044,
+        "overlapped": []
+      },
+      "49": {
+        "center_xy_mm": [
+          49,
+          34
+        ],
+        "head_diameter_mm": 5.6,
+        "closest_pad": "JP2.2",
+        "min_projected_gap_mm": 2.0657230644002658,
+        "overlapped": []
+      }
+    },
+    "J2_JP2_nominal_x_gap_mm": 3.259999999999997,
+    "separate_after_F1_pad_cut": true,
+    "bottom_largest_island_drilled_mm2": 2762.7332325676166,
+    "bottom_largest_island_ground_pins": [
+      "J1.2",
+      "J2.2",
+      "J4.2",
+      "J5.2",
+      "U1.13"
+    ],
+    "bottom_total_drilled_copper_mm2": 2852.2226785468347
+  },
+  "moves_mm": {
+    "C4": [
+      [
+        54.0,
+        28.0
+      ],
+      [
+        54.45,
+        30.7
+      ]
+    ],
+    "C5": [
+      [
+        54.0,
+        31.0
+      ],
+      [
+        54.45,
+        33.9
+      ]
+    ],
+    "J2": [
+      [
+        56.0,
+        35.0
+      ],
+      [
+        57.0,
+        38.5
+      ]
+    ],
+    "JP2": [
+      [
+        48.0,
+        36.0
+      ],
+      [
+        46.0,
+        39.5
+      ]
+    ],
+    "JP3": [
+      [
+        48.0,
+        41.0
+      ],
+      [
+        46.0,
+        45.0
+      ]
+    ],
+    "R1": [
+      [
+        45.0,
+        24.0
+      ],
+      [
+        46.1,
+        24.0
+      ]
+    ],
+    "R3": [
+      [
+        17.0,
+        29.0
+      ],
+      [
+        18.0,
+        29.0
+      ]
+    ]
+  },
+  "identical_csv_bom": true,
+  "identical_pad_nets": true,
+  "scope": "Nominal geometry only. Screw centers from V0.2 mounting model. No solder fillet or tolerances."
+}

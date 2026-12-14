@@ -1,0 +1,96 @@
+{
+  "project_uuid": "179ae1b4e842487a3530de907475a88c02238035281355a7535435ac119194ff",
+  "release": "V0.4",
+  "strict": true,
+  "started_at": "2026-12-14T05:42:22.688012+00:00",
+  "exported_at": "2026-12-14T05:42:33.136696+00:00",
+  "schematic": {
+    "saved": true,
+    "details": [],
+    "passed": true
+  },
+  "pcb": {
+    "saved": true,
+    "details": [],
+    "passed": true
+  },
+  "source_sha256": {
+    "Mianguang_V0.4.esch": "4096ab8689b785c6353f832195303d03844bc5e8f543ca05f11179f5eb46afab",
+    "Mianguang_V0.4.epcb": "aaeb177a131914267a3c217325455e77fe0edde684e48b34b3057445b5443f85",
+    "Mianguang_V0.4.epro2": "cbdbaa508ba04f31f2783a901c9bc9b29cba1eda4f6c8b999fa31d136245175d"
+  },
+  "native_records_unchanged_since_drc": true,
+  "source_comparison": {
+    "record_header_ignored": [
+      "ticket"
+    ],
+    "document_header_ignored": [
+      "client",
+      "updateTime",
+      "version"
+    ],
+    "records": "Final records keyed by document type/UUID and record type/ID; all payload fields retained",
+    "project_footprint_comparison": "Exclude validated ELE_PLACEHOLDER allocation counters only; project serialization rebuilds these after deletion. All actual records remain exact."
+  },
+  "checked_source_sha256": {
+    "schematic": {
+      "sourceBefore": "b4fa67eff5543a5a8fc5acae598b3e4beaa32ad625da1e3a212cdc609565bb04",
+      "sourceAfter": "be31fa20e9051f387d7c19554ca1dcf7d798705546c31b73b9f94b460ccca372"
+    },
+    "pcb": {
+      "sourceBefore": "03ad5ee54e4567adcd17033d273ce787d3ad3129db2a634b7114552ff531a21d",
+      "sourceAfter": "dce2ca6febaf6ad3f21879b09503f5df41ed33d74105f6d7ee1fb43690145804"
+    }
+  },
+  "component_footprints": {
+    "C1": "c7834434632bce3a",
+    "C2": "8e218b9b60eb881d",
+    "C3": "8e218b9b60eb881d",
+    "C4": "c7834434632bce3a",
+    "C5": "8e218b9b60eb881d",
+    "D1": "8858b5826f676c7f",
+    "D2": "123b258f13e2ed07",
+    "F1": "33e55b16bba0d134",
+    "J1": "65807167f5ccf645",
+    "J2": "58662144f2e820d5",
+    "J3": "65807167f5ccf645",
+    "J4": "65807167f5ccf645",
+    "J5": "58662144f2e820d5",
+    "JP1": "65807167f5ccf645",
+    "JP2": "65807167f5ccf645",
+    "JP3": "65807167f5ccf645",
+    "Q1": "2e4d961459cb1867",
+    "R1": "715f344b6a768106",
+    "R2": "715f344b6a768106",
+    "R3": "715f344b6a768106",
+    "R4": "715f344b6a768106",
+    "R5": "715f344b6a768106",
+    "U1": "d1533a679cd0c852"
+  },
+  "footprint_source_sha256": {
+    "c7834434632bce3a": "8a42849c7c02ed023254063ee09b7449121baa3e22d1f61c8bc2095307dee73c",
+    "8e218b9b60eb881d": "f9f195cd15f95f725a5aa7c244915cac3e1f76b102df4b5f40f87fa849151488",
+    "8858b5826f676c7f": "d55d597771f5157e89e2468a6067c4ff15f088f65267c862b196a91847b7e7e3",
+    "123b258f13e2ed07": "41794bf8e9d52d48111845960c86a13b49a458c72537b072cb373775ea137fcf",
+    "33e55b16bba0d134": "fe247ca06ae93063e8bb7493723d6d229ff2de37d6cdaddc3a4aab09a2a53c5a",
+    "65807167f5ccf645": "89b17bd70e612b381fe6e197163c50e450f7eda4054c03ee97638c3f90fbbbec",
+    "58662144f2e820d5": "a2d80a0ba41f5835ff26436660f2c8e4760271dca38889258e48d928e0d75d30",
+    "2e4d961459cb1867": "4083560162c811f5d96e4f838f795359604f77892cd6bc98105e4278ac8f8070",
+    "715f344b6a768106": "103d2d2e6678dec000f628baa8085c9a28c30aec89137101abc0b72484d57b0f",
+    "d1533a679cd0c852": "3ee78f567971aa3439c3ea001869113532805ef9ed5a7d3c535fc2e3e9aca4b4"
+  },
+  "footprint_semantic_sha256": {
+    "c7834434632bce3a": "e6bc1fe237bd74271fa6f16110594d6da258027e41b9f107e53d79b8a19c549c",
+    "8e218b9b60eb881d": "207a49c62dc7d96c035e8df9142f96beaa59d10957c408c053c4ea8d7cb7f0ae",
+    "8858b5826f676c7f": "e3c32cfc77c39b0f8c69fd3a4cdb314db39cf94e41a0a68f6578bd380ea56829",
+    "123b258f13e2ed07": "bc402111b3f2871367526e90133c774693c723bfd63bd4bd9d61b5120b94949b",
+    "33e55b16bba0d134": "f22055f48c6c934e7f6fc33915d9ba90c35b18718e17fc3746af83c02ec01c87",
+    "65807167f5ccf645": "804ae3bd78ced8fd9225db2909ab436027572b014fcee06634639f1b1db3123c",
+    "58662144f2e820d5": "5a33838315f88c98119053c1b690a7c4db9584fb47a5244abd4ed48374b8409f",
+    "2e4d961459cb1867": "ec19980f929f7a26ac4ccb7551df393b6b6a0d36d0531cbd293fc91a3b060d77",
+    "715f344b6a768106": "316a60648d5b36ba3f5c77c5495815c38eb416910a83d8664cb1e1d3f442d998",
+    "d1533a679cd0c852": "390121f2d7850746ce9be6107ed9fdaf84c43980041d892c2efc64678a508618"
+  },
+  "project_footprints_match_checked_sources": true,
+  "save_reopen_review": "Required separately before this export; this script does not claim a reopen test"
+}

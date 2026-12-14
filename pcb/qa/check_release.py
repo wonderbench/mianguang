@@ -260,6 +260,17 @@ def check_manifest(root, report, version):
     return manifest
 
 
+def normalize_pour_paths(data):
+    import copy
+    result = copy.deepcopy(data)
+    for fill in result.get('pourFill', []):
+        for path in fill.get('path', []):
+            for i, token in enumerate(path):
+                if type(token) in (float, int):
+                    path[i] = round(float(token), 10)
+    return result
+
+
 def select_document(docs, kind, report):
     choices = [d for d in docs if d['head'].get('docType') == kind and 'U1' in attributes(d)]
     if not choices:
@@ -292,6 +303,11 @@ def select_document(docs, kind, report):
                     continue
             data=dict(data)
             data.pop('zIndex',None)
+            if h.get('type') == 'POURED':
+                # EDA 4.1.128 re-evaluates arc sweeps when reopening a pour.
+                # Limit normalization to computed fill paths. Leave the
+                # design contour, rule values, widths and other records exact.
+                data = normalize_pour_paths(data)
             if data.get('strikeout') is False:data.pop('strikeout')
             if h.get('type')=='COMPONENT':
                 attrs=dict(data.get('attrs',{}))

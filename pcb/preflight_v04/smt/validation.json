@@ -1,0 +1,308 @@
+{
+  "status": "PASS",
+  "release": "V0.4",
+  "source": "pcb/release_v04",
+  "source_candidate": "DFM_PRECHECK_01",
+  "project_uuid": "179ae1b4e842487a3530de907475a88c02238035281355a7535435ac119194ff",
+  "source_sha256": {
+    "BOM_Mianguang_V0.4.csv": "a10a7f32590fa48655b40601cbf7aae6ec24c25e8bd399c3bf69880844c56aa2",
+    "BOM_Mianguang_V0.4.xlsx": "6ced8e7b9211dd6129de8bf6be0df1ae91e64b9233bd45c34bcd1358834e0554",
+    "Gerber_Mianguang_V0.4.zip": "8c578dfd9c94953b062bb362530e66855e57461935a4fc417b5797e2270d5798",
+    "Mianguang_V0.4.epcb": "aaeb177a131914267a3c217325455e77fe0edde684e48b34b3057445b5443f85",
+    "Mianguang_V0.4.epro2": "cbdbaa508ba04f31f2783a901c9bc9b29cba1eda4f6c8b999fa31d136245175d",
+    "Mianguang_V0.4.esch": "4096ab8689b785c6353f832195303d03844bc5e8f543ca05f11179f5eb46afab",
+    "PCB_Review_V0.4.pdf": "2ee3cfc0072646c6f838ac7fe734ea382d6a62235e6c5dc59e819ae62088234c",
+    "PickPlace_Mianguang_V0.4.csv": "66dd358c69387b193f8eae67fe1dffb2330f33508b1366d621f1fb1370fa509d",
+    "README_交付与装配.md": "78729f400e9a40342941741e4c6918a342db10d23aba9c9d7c16358f3587c7eb",
+    "Schematic_V0.4.png": "3289ff28a364e610b23b539d52ebb67fc927c34eb7cbe86280565e7fea5d06cc",
+    "native_checks.json": "283e75f98b4625137f214f58adeb0874562a820ded3a6d52b9b584497b60f548",
+    "pcb_netlist.json": "446a94f7bceab5eac4da63f1b3812c711e67279d727714a613faa0150eccb56b",
+    "schematic_netlist.json": "fc3e588420f6cd6308d131a6ff753f81765a211cbe15e667fd282ca22e42c6e5",
+    "外接件与装配BOM.csv": "f6dc5984036d09ce774c6d9e9960385adf2201f17ed1a04d612b0f07b68f3b7c",
+    "manifest.json": "67d3cf61118ac0cbefd70989acfe47516b275d9e3d14db1d0836cc5f606c373f"
+  },
+  "output_sha256": {
+    "BOM_SMT_Mianguang_V0.4.csv": "5f8363204ad5262a5d722759e05ad190f148effef9d304bc2f321f79169b5439",
+    "CPL_SMT_Mianguang_V0.4.csv": "a5b4a7575f3ed4260a06b64cc019582dbb85f3245ffd31def1a00e18940f9461",
+    "manual_assembly.csv": "bca6d19d17ed4c59e81bc497e2ee8ec4575f440cfe0de85013f79467a28c965c"
+  },
+  "counts": {
+    "bom_groups": 9,
+    "smt_components": 14,
+    "manual_components": 9,
+    "total_components": 23,
+    "smt_pads": 29
+  },
+  "checks": {
+    "frozen_manifest_verified": true,
+    "source_unchanged": true,
+    "csv_roundtrip_exact": true,
+    "bom_cpl_references_equal": true,
+    "quantity_matches_designators": true,
+    "physical_pad_classification": true,
+    "native_centroids_layer_rotation_preserved": true
+  },
+  "components": [
+    {
+      "designator": "C1",
+      "assembly": "SMT",
+      "coordinates_equal_to_native_cpl": true,
+      "bom_fields_equal_to_native_bom": true,
+      "physical_pads": 2,
+      "Mid X": "31mm",
+      "Mid Y": "14mm",
+      "Layer": "T",
+      "Rotation": "0"
+    },
+    {
+      "designator": "C2",
+      "assembly": "SMT",
+      "coordinates_equal_to_native_cpl": true,
+      "bom_fields_equal_to_native_bom": true,
+      "physical_pads": 2,
+      "Mid X": "37mm",
+      "Mid Y": "14mm",
+      "Layer": "T",
+      "Rotation": "0"
+    },
+    {
+      "designator": "C3",
+      "assembly": "SMT",
+      "coordinates_equal_to_native_cpl": true,
+      "bom_fields_equal_to_native_bom": true,
+      "physical_pads": 2,
+      "Mid X": "17mm",
+      "Mid Y": "34mm",
+      "Layer": "T",
+      "Rotation": "90"
+    },
+    {
+      "designator": "C4",
+      "assembly": "SMT",
+      "coordinates_equal_to_native_cpl": true,
+      "bom_fields_equal_to_native_bom": true,
+      "physical_pads": 2,
+      "Mid X": "54.45mm",
+      "Mid Y": "30.7mm",
+      "Layer": "T",
+      "Rotation": "0"
+    },
+    {
+      "designator": "C5",
+      "assembly": "SMT",
+      "coordinates_equal_to_native_cpl": true,
+      "bom_fields_equal_to_native_bom": true,
+      "physical_pads": 2,
+      "Mid X": "54.45mm",
+      "Mid Y": "33.9mm",
+      "Layer": "T",
+      "Rotation": "0"
+    },
+    {
+      "designator": "D1",
+      "assembly": "SMT",
+      "coordinates_equal_to_native_cpl": true,
+      "bom_fields_equal_to_native_bom": true,
+      "physical_pads": 2,
+      "Mid X": "37mm",
+      "Mid Y": "8mm",
+      "Layer": "T",
+      "Rotation": "0"
+    },
+    {
+      "designator": "D2",
+      "assembly": "SMT",
+      "coordinates_equal_to_native_cpl": true,
+      "bom_fields_equal_to_native_bom": true,
+      "physical_pads": 2,
+      "Mid X": "24mm",
+      "Mid Y": "14mm",
+      "Layer": "T",
+      "Rotation": "90"
+    },
+    {
+      "designator": "F1",
+      "assembly": "SMT",
+      "coordinates_equal_to_native_cpl": true,
+      "bom_fields_equal_to_native_bom": true,
+      "physical_pads": 2,
+      "Mid X": "25mm",
+      "Mid Y": "8mm",
+      "Layer": "T",
+      "Rotation": "0"
+    },
+    {
+      "designator": "Q1",
+      "assembly": "SMT",
+      "coordinates_equal_to_native_cpl": true,
+      "bom_fields_equal_to_native_bom": true,
+      "physical_pads": 3,
+      "Mid X": "49mm",
+      "Mid Y": "17mm",
+      "Layer": "T",
+      "Rotation": "0"
+    },
+    {
+      "designator": "R1",
+      "assembly": "SMT",
+      "coordinates_equal_to_native_cpl": true,
+      "bom_fields_equal_to_native_bom": true,
+      "physical_pads": 2,
+      "Mid X": "46.1mm",
+      "Mid Y": "24mm",
+      "Layer": "T",
+      "Rotation": "0"
+    },
+    {
+      "designator": "R2",
+      "assembly": "SMT",
+      "coordinates_equal_to_native_cpl": true,
+      "bom_fields_equal_to_native_bom": true,
+      "physical_pads": 2,
+      "Mid X": "49mm",
+      "Mid Y": "22mm",
+      "Layer": "T",
+      "Rotation": "90"
+    },
+    {
+      "designator": "R3",
+      "assembly": "SMT",
+      "coordinates_equal_to_native_cpl": true,
+      "bom_fields_equal_to_native_bom": true,
+      "physical_pads": 2,
+      "Mid X": "18mm",
+      "Mid Y": "29mm",
+      "Layer": "T",
+      "Rotation": "0"
+    },
+    {
+      "designator": "R4",
+      "assembly": "SMT",
+      "coordinates_equal_to_native_cpl": true,
+      "bom_fields_equal_to_native_bom": true,
+      "physical_pads": 2,
+      "Mid X": "49mm",
+      "Mid Y": "27mm",
+      "Layer": "T",
+      "Rotation": "0"
+    },
+    {
+      "designator": "R5",
+      "assembly": "SMT",
+      "coordinates_equal_to_native_cpl": true,
+      "bom_fields_equal_to_native_bom": true,
+      "physical_pads": 2,
+      "Mid X": "49mm",
+      "Mid Y": "31mm",
+      "Layer": "T",
+      "Rotation": "0"
+    },
+    {
+      "designator": "J1",
+      "assembly": "manual",
+      "coordinates_equal_to_native_cpl": true,
+      "bom_fields_equal_to_native_bom": true,
+      "physical_pads": 2,
+      "Mid X": "17mm",
+      "Mid Y": "8mm",
+      "Layer": "T",
+      "Rotation": "90"
+    },
+    {
+      "designator": "J2",
+      "assembly": "manual",
+      "coordinates_equal_to_native_cpl": true,
+      "bom_fields_equal_to_native_bom": true,
+      "physical_pads": 4,
+      "Mid X": "57mm",
+      "Mid Y": "38.5mm",
+      "Layer": "T",
+      "Rotation": "0"
+    },
+    {
+      "designator": "J3",
+      "assembly": "manual",
+      "coordinates_equal_to_native_cpl": true,
+      "bom_fields_equal_to_native_bom": true,
+      "physical_pads": 2,
+      "Mid X": "56mm",
+      "Mid Y": "17mm",
+      "Layer": "T",
+      "Rotation": "90"
+    },
+    {
+      "designator": "J4",
+      "assembly": "manual",
+      "coordinates_equal_to_native_cpl": true,
+      "bom_fields_equal_to_native_bom": true,
+      "physical_pads": 2,
+      "Mid X": "11mm",
+      "Mid Y": "29mm",
+      "Layer": "T",
+      "Rotation": "0"
+    },
+    {
+      "designator": "J5",
+      "assembly": "manual",
+      "coordinates_equal_to_native_cpl": true,
+      "bom_fields_equal_to_native_bom": true,
+      "physical_pads": 4,
+      "Mid X": "14mm",
+      "Mid Y": "44mm",
+      "Layer": "T",
+      "Rotation": "90"
+    },
+    {
+      "designator": "JP1",
+      "assembly": "manual",
+      "coordinates_equal_to_native_cpl": true,
+      "bom_fields_equal_to_native_bom": true,
+      "physical_pads": 2,
+      "Mid X": "47mm",
+      "Mid Y": "8mm",
+      "Layer": "T",
+      "Rotation": "90"
+    },
+    {
+      "designator": "JP2",
+      "assembly": "manual",
+      "coordinates_equal_to_native_cpl": true,
+      "bom_fields_equal_to_native_bom": true,
+      "physical_pads": 2,
+      "Mid X": "46mm",
+      "Mid Y": "39.5mm",
+      "Layer": "T",
+      "Rotation": "0"
+    },
+    {
+      "designator": "JP3",
+      "assembly": "manual",
+      "coordinates_equal_to_native_cpl": true,
+      "bom_fields_equal_to_native_bom": true,
+      "physical_pads": 2,
+      "Mid X": "46mm",
+      "Mid Y": "45mm",
+      "Layer": "T",
+      "Rotation": "0"
+    },
+    {
+      "designator": "U1",
+      "assembly": "manual",
+      "coordinates_equal_to_native_cpl": true,
+      "bom_fields_equal_to_native_bom": true,
+      "physical_pads": 14,
+      "Mid X": "33mm",
+      "Mid Y": "29.517mm",
+      "Layer": "T",
+      "Rotation": "0"
+    }
+  ],
+  "format_guides": [
+    "https://www.jlc.com/portal/server_guide_48022.html",
+    "https://jlcpcb.com/help/article/pick-place-file-for-pcb-assembly",
+    "https://jlcpcb.com/help/article/bill-of-materials-for-pcb-assembly"
+  ],
+  "platform_smt_check": "NOT_RUN",
+  "platform_rotation_corrections": "NONE",
+  "scope": "Local file consistency only; platform matching, stock, polarity and placement preview remain pending."
+}

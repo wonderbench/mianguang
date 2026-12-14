@@ -1,0 +1,89 @@
+{
+  "release": "V0.4",
+  "candidate": "DFM_PRECHECK_01",
+  "created_at": "2026-12-14T05:59:28.195107+00:00",
+  "project_name": "Mianguang V0.4",
+  "project_uuid": "179ae1b4e842487a3530de907475a88c02238035281355a7535435ac119194ff",
+  "eda_version": "嘉立创EDA 专业版 4.1.128",
+  "status": "PENDING_ONLINE_RECHECK",
+  "online_dfm": "PENDING",
+  "online_smt": "PENDING",
+  "manufacturing_released": false,
+  "physical_hardware_validation": false,
+  "pcb_drc_passed": true,
+  "schematic_drc_passed": true,
+  "target_finish": "LEAD_FREE_HASL",
+  "previous_candidate_manifest_sha256": "57910fa4b40b576a59391743c86d29fb2a9ba85b9b0b9f3758dbd2dfa23601c3",
+  "files": [
+    {
+      "path": "BOM_Mianguang_V0.4.csv",
+      "bytes": 1122,
+      "sha256": "a10a7f32590fa48655b40601cbf7aae6ec24c25e8bd399c3bf69880844c56aa2"
+    },
+    {
+      "path": "BOM_Mianguang_V0.4.xlsx",
+      "bytes": 7771,
+      "sha256": "6ced8e7b9211dd6129de8bf6be0df1ae91e64b9233bd45c34bcd1358834e0554"
+    },
+    {
+      "path": "Gerber_Mianguang_V0.4.zip",
+      "bytes": 44126,
+      "sha256": "8c578dfd9c94953b062bb362530e66855e57461935a4fc417b5797e2270d5798"
+    },
+    {
+      "path": "Mianguang_V0.4.epcb",
+      "bytes": 142380,
+      "sha256": "aaeb177a131914267a3c217325455e77fe0edde684e48b34b3057445b5443f85"
+    },
+    {
+      "path": "Mianguang_V0.4.epro2",
+      "bytes": 301406,
+      "sha256": "cbdbaa508ba04f31f2783a901c9bc9b29cba1eda4f6c8b999fa31d136245175d"
+    },
+    {
+      "path": "Mianguang_V0.4.esch",
+      "bytes": 366029,
+      "sha256": "4096ab8689b785c6353f832195303d03844bc5e8f543ca05f11179f5eb46afab"
+    },
+    {
+      "path": "PCB_Review_V0.4.pdf",
+      "bytes": 443154,
+      "sha256": "2ee3cfc0072646c6f838ac7fe734ea382d6a62235e6c5dc59e819ae62088234c"
+    },
+    {
+      "path": "PickPlace_Mianguang_V0.4.csv",
+      "bytes": 3474,
+      "sha256": "66dd358c69387b193f8eae67fe1dffb2330f33508b1366d621f1fb1370fa509d"
+    },
+    {
+      "path": "README_交付与装配.md",
+      "bytes": 3163,
+      "sha256": "78729f400e9a40342941741e4c6918a342db10d23aba9c9d7c16358f3587c7eb"
+    },
+    {
+      "path": "Schematic_V0.4.png",
+      "bytes": 1323643,
+      "sha256": "3289ff28a364e610b23b539d52ebb67fc927c34eb7cbe86280565e7fea5d06cc"
+    },
+    {
+      "path": "native_checks.json",
+      "bytes": 4441,
+      "sha256": "283e75f98b4625137f214f58adeb0874562a820ded3a6d52b9b584497b60f548"
+    },
+    {
+      "path": "pcb_netlist.json",
+      "bytes": 46378,
+      "sha256": "446a94f7bceab5eac4da63f1b3812c711e67279d727714a613faa0150eccb56b"
+    },
+    {
+      "path": "schematic_netlist.json",
+      "bytes": 63787,
+      "sha256": "fc3e588420f6cd6308d131a6ff753f81765a211cbe15e667fd282ca22e42c6e5"
+    },
+    {
+      "path": "外接件与装配BOM.csv",
+      "bytes": 5543,
+      "sha256": "f6dc5984036d09ce774c6d9e9960385adf2201f17ed1a04d612b0f07b68f3b7c"
+    }
+  ]
+}

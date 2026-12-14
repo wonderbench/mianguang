@@ -1,0 +1,32 @@
+{
+  "status": "PASS",
+  "native_zip_sha256": "49c60b6e544efabe83a23d468596c573f7b6fc434945a233abac45f448447341",
+  "upload_zip_sha256": "8c578dfd9c94953b062bb362530e66855e57461935a4fc417b5797e2270d5798",
+  "removed": [
+    {
+      "path": "Drill_PTH_Through_Via.DRL",
+      "sha256": "fb1bc5bcac0e0d4abff373b2bd6b362aaa4a52cd4552e189b8015e765275460a",
+      "reason": "Exact geometric subset of the primary PTH drill file"
+    }
+  ],
+  "retained_members_sha256": {
+    "Gerber_TopLayer.GTL": "88488b565139b9f42da732006a080a107dca7cde3971b380680060b37dfca506",
+    "Gerber_BottomLayer.GBL": "a2a7667dd0c17e767112d9629f761f08ca5bdb824d7f9a54fb1f502ab5b026bd",
+    "Gerber_TopSilkscreenLayer.GTO": "05c1e26c747e5b472ee66067373ce1d40ff67eeba254ecdc5e5ce1837a985c1b",
+    "Gerber_BottomSilkscreenLayer.GBO": "6f01d0a147bb14192ff9e22c41c53a232a348916b9e42736af92e81540f0581c",
+    "Gerber_TopSolderMaskLayer.GTS": "6bf65d42d98f8c6bd1aad38593c6cea73dc8cc504cf2f5f30528bbfa8be864ba",
+    "Gerber_BottomSolderMaskLayer.GBS": "bedf029667f1b06b41b8ad2d2c5d5b772361f06f250e19b618011409b8a78116",
+    "Gerber_TopPasteMaskLayer.GTP": "881c840aa44e0f2df8a1f5e28f5f5f11a8e7490dcd50a23f40720952d1688b0c",
+    "Gerber_BoardOutlineLayer.GKO": "c87990f9bd8bc854b485998c5a27b7e3c9ba3616cdda0be11c183bec2953bccb",
+    "Gerber_DocumentLayer.GDL": "2fed6e7a3a58aed6a7775e30a21d45959e7cffd7e88e803ca26266102974efd5",
+    "Gerber_DrillDrawingLayer.GDD": "53fa0c5dc2bb7b8508a67ce96ac666fd0202a9c7972f329f8d5fa114e34607e4",
+    "Drill_PTH_Through.DRL": "e7bb1f0c98b612e72012b1f358d9fde529dca052c26294453c527e84d31ea3f6",
+    "Drill_NPTH_Through.DRL": "3e6e535905042b89cae02f0b901ef0027f37036ec9d9155e29fc93e716f2ea34",
+    "FlyingProbeTesting.json": "c96ec028db09c01691daa487d0120c5b5f9dc3f0bf4592d0286d6d806f0490d3",
+    "PCB\u4e0b\u5355\u5fc5\u8bfb.txt": "dcb3ee1c645c17a009d70726ad9ab708b68a074556fabcf75a4a059d3b43ec59"
+  },
+  "all_retained_member_bytes_identical": true,
+  "independent_drills_unchanged": true,
+  "pth": 38,
+  "npth": 4
+}

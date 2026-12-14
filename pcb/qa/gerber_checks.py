@@ -17,7 +17,7 @@ from gerbonara import GerberFile, ExcellonFile
 from gerbonara import graphic_objects as go, graphic_primitives as gp
 from gerbonara.apertures import CircleAperture
 from gerbonara.utils import MM
-from shapely import affinity
+from shapely import affinity, polygonize_full, MultiLineString
 from shapely.geometry import Point, Polygon, LineString, GeometryCollection, box
 from shapely.ops import unary_union, polygonize
 
@@ -43,7 +43,65 @@ def _valid(geom):
     return geom
 
 
+def _linear_cutins(points):
+    """Decode only exact orthogonal Gerber cut-ins, never repair a polygon.
+
+    Ucamco Gerber Layer Format, Contours / Cut-ins. The file traces an
+    axis-aligned bridge twice, once in each direction, to reach a hole.
+    Accept a single shell with disjoint holes. Require every nonzero edge
+    to survive exactly or be one of the paired bridges.
+    """
+    edges = Counter((a, b) for a, b in zip(points, points[1:]+points[:1]) if a != b)
+    if not edges or max(edges.values()) != 1:
+        raise Unsupported('Duplicate directed edge')
+    cuts = {edge for edge in edges if edge[::-1] in edges}
+    if not cuts or any(a[0] != b[0] and a[1] != b[1] for a, b in cuts):
+        raise Unsupported('Expected paired orthogonal cut-ins')
+    boundary = set(edges)-cuts
+    if not boundary or set(Counter(p for edge in boundary for p in edge).values()) != {2}:
+        raise Unsupported('Non-simple cut-in boundary')
+    segments = [LineString(edge) for edge in boundary]
+    unique_cuts = [LineString((a, b)) for a, b in cuts if a < b]
+    if not MultiLineString(segments+unique_cuts).is_simple:
+        raise Unsupported('Crossing or overlapping region edges')
+    faces, dangling, unclosed, invalid = polygonize_full(segments)
+    if any(not item.is_empty for item in (dangling, unclosed, invalid)):
+        raise Unsupported('Unclosed cut-in contour')
+    shells = [p for p in faces.geoms if p.interiors]
+    if len(shells) != 1 or len(faces.geoms) != len(unique_cuts)+1:
+        raise Unsupported('Unexpected nested or disconnected region')
+    result = _valid(shells[0])
+    if len(result.interiors) != len(unique_cuts) or not all(result.covers(s) for s in unique_cuts):
+        raise Unsupported('Bridge crosses void or hole count mismatch')
+    rings = [result.exterior, *result.interiors]
+    traced = {tuple(sorted(edge)) for r in rings for edge in zip(r.coords, list(r.coords)[1:])}
+    if traced != {tuple(sorted(edge)) for edge in boundary}:
+        raise Unsupported('Cut-in decoding changed region edges')
+    if not math.isclose(result.area, Polygon(points).area, abs_tol=1e-8, rel_tol=1e-12):
+        raise Unsupported('Cut-in orientation/area mismatch')
+    return result
+
+
 def _primitive(prim, error):
+    p = prim
+    # Gerbonara's arc outline divides by zero when inner radius is exactly zero.
+    # Approximate this specific swept disk with a chord-bounded centerline and
+    # bounded round buffer; never repair arbitrary invalid geometry with buffer(0).
+    if isinstance(p, gp.Arc):
+        radius = math.hypot(p.x1-p.cx, p.y1-p.cy)
+        if radius > 0 and abs(radius-p.width/2) < 1e-9:
+            if abs(math.hypot(p.x2-p.cx, p.y2-p.cy)-radius) > 1e-9:
+                raise Unsupported("Inconsistent arc end radius")
+            a = math.atan2(p.y1-p.cy, p.x1-p.cx)
+            b = math.atan2(p.y2-p.cy, p.x2-p.cx)
+            sweep = (b-a) % (2*math.pi) if not p.clockwise else -((a-b) % (2*math.pi))
+            if abs(sweep) < 1e-12:
+                sweep = -2*math.pi if p.clockwise else 2*math.pi
+            n = max(16, math.ceil(abs(sweep)/(2*math.acos(1-min(error/4/radius, 1)))))
+            points = [(p.cx+radius*math.cos(a+sweep*i/n), p.cy+radius*math.sin(a+sweep*i/n))
+                      for i in range(n+1)]
+            quadrants = max(16, math.ceil(math.pi/(4*math.acos(1-min(error/4/radius, 1)))))
+            return _valid(LineString(points).buffer(radius, quad_segs=quadrants))
     # Explicit rectangle rotation avoids relying on a library's rectangle-to-polygon shortcut.
     if isinstance(prim, gp.Rectangle):
         geom = box(-prim.w/2, -prim.h/2, prim.w/2, prim.h/2)
@@ -55,7 +113,10 @@ def _primitive(prim, error):
     pts = prim.to_arc_poly().approximate_arcs(max_error=error).outline
     if len(pts) < 3:
         raise Unsupported('Degenerate Gerber primitive')
-    return _valid(Polygon(pts))
+    poly = Polygon(pts)
+    if not poly.is_valid and isinstance(prim, gp.ArcPoly) and not any(prim.arc_centers):
+        return _linear_cutins(list(pts))
+    return _valid(poly)
 
 
 def copper_geometry(layer, error=ARC_ERROR):
